@@ -2,7 +2,7 @@
 
 A Flutter app for connecting to OpenEarable devices, configuring sensors, viewing live sensor data, updating firmware, and running research-oriented example apps.
 
-This repository contains the OpenEarable mobile app under `app-main/open_wearable`.
+This repository contains the Flutter application at the repository root.
 
 ## Features
 
@@ -21,12 +21,11 @@ This repository contains the OpenEarable mobile app under `app-main/open_wearabl
 ## Project Structure
 
 ```text
-app-main/
-  open_wearable/          Flutter application
-    lib/                  Dart source code
-    android/              Android project files
-    ios/                  iOS project files
-    scripts/              Helper scripts for build and cleanup
+lib/                  Dart source code
+android/              Android project files
+ios/                  iOS project files
+scripts/              Helper scripts for build and cleanup
+Makefile              Short development commands
 ```
 
 ## Requirements
@@ -42,7 +41,7 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/Egosis/OpenEarable2_0App.git
-cd OpenEarable2_0App/app-main/open_wearable
+cd OpenEarable2_0App
 flutter pub get
 ```
 
@@ -58,18 +57,18 @@ Run in release mode:
 flutter run --release
 ```
 
-## Helper Scripts
+## Short Commands
 
-From `app-main/open_wearable`:
+From the repository root:
 
 ```bash
-./scripts/ios
+make ios
 ```
 
 Runs the app in release mode with `flutter run --release`.
 
 ```bash
-./scripts/android
+make android
 ```
 
 Builds a release APK and copies it to:
@@ -79,10 +78,18 @@ Builds a release APK and copies it to:
 ```
 
 ```bash
-./scripts/delete_unecessary
+make clean
 ```
 
 Removes generated/cache folders before committing or uploading to GitHub.
+
+The underlying scripts are also available directly:
+
+```bash
+./scripts/ios
+./scripts/android
+./scripts/delete_unecessary
+```
 
 ## Notes
 
@@ -90,4 +97,4 @@ Generated folders such as `build/`, `.dart_tool/`, `ios/Pods/`, Android Gradle c
 
 ## License
 
-See `app-main/LICENSE`.
+See `LICENSE`.
