@@ -1,16 +1,71 @@
-# open_wearable
+# Open Wearable Flutter App
 
-A new Flutter project.
+Flutter source for the OpenEarable 2.0 mobile app.
 
-## Getting Started
+## Main Capabilities
 
-This project is a starting point for a Flutter application.
+- Bluetooth connection to OpenEarable devices
+- Device detail page with name, battery, firmware, and left/right ear position
+- Sensor configuration and live sensor visualization
+- CSV recording workflows
+- EgemenApp custom recording flow
+- Android firmware update support
+- Local logs and export tools
 
-A few resources to get you started if this is your first Flutter project:
+## Setup
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```bash
+flutter pub get
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Run
+
+```bash
+flutter run
+```
+
+Release mode:
+
+```bash
+flutter run --release
+```
+
+## Build Android APK
+
+```bash
+./scripts/android
+```
+
+The APK is copied to:
+
+```text
+~/Desktop/open_earable.apk
+```
+
+## Run iOS Release
+
+```bash
+./scripts/ios
+```
+
+## Clean Generated Files
+
+Before pushing to GitHub, run:
+
+```bash
+./scripts/delete_unecessary
+```
+
+This removes generated build/cache outputs such as `.dart_tool/`, `build/`, `ios/Pods/`, Android Gradle caches, and local APK output folders.
+
+## Important Source Areas
+
+```text
+lib/main.dart                                      App startup and providers
+lib/router.dart                                    App routes
+lib/view_models/wearables_provider.dart            Connected device state
+lib/view_models/sensor_recorder_provider.dart      Recorder state
+lib/widgets/devices/                               Device UI
+lib/widgets/sensors/                               Sensor UI
+lib/apps/heart_tracker/widgets/egemen_app_page.dart EgemenApp recording flow
+```

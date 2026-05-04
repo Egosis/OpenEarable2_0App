@@ -1,41 +1,93 @@
-# OpenEarable - App v2.0.0
+# OpenEarable 2.0 App
 
-[OpenEarable](openearable.com) is the world's first fully open-source AI platform for ear-based sensing applications with true wireless audio. Packed with an unprecedented array of high-precision sensors, OpenEarable redefines what's possible in wearable tech. Designed for both development and research applications, OpenEarable is modular, reconfigurable, and built for the future.
+A Flutter app for connecting to OpenEarable devices, configuring sensors, viewing live sensor data, updating firmware, and running research-oriented example apps.
+
+This repository contains the OpenEarable mobile app under `app-main/open_wearable`.
 
 ## Features
-- Connect to OpenEarable device
-- Configure the sensors
-- Control the audio 
-- Control the built-in LED
-- Show live data from the sensors
-- Provide a number of example applications
-    - Posture Tracker
-    - Recorder
+
+- Connect to OpenEarable devices over Bluetooth
+- View connected device details, battery status, firmware version, and left/right ear position
+- Configure sensor streaming frequencies
+- View live sensor values and charts
+- Record sensor data as CSV files
+- Run built-in apps:
+  - Posture Tracker
+  - Heart Tracker
+  - EgemenApp for custom multi-sensor recording
+- Android firmware update flow
+- Local log viewing and export utilities
+
+## Project Structure
+
+```text
+app-main/
+  open_wearable/          Flutter application
+    lib/                  Dart source code
+    android/              Android project files
+    ios/                  iOS project files
+    scripts/              Helper scripts for build and cleanup
+```
+
+## Requirements
+
+- Flutter SDK installed and available in `PATH`
+- Android Studio or Xcode, depending on target platform
+- An OpenEarable device with compatible firmware
+- A physical Android or iOS device for Bluetooth testing
 
 ## Getting Started
-To get started with the OpenEarable App, you need to have the following:
-- An OpenEarable device with the newest firmware
-- A working flutter installation
 
-### Run the app
-1. Clone this repository
-    ```
-    git clone https://github.com/OpenEarable/app.git
-    ```
-2. Navigate to the project folder in your terminal
-3. Connect your Phone to your Computer
-4. Start the app on your phone
-    ```
-    flutter run
-    ```
-    and select your phone as the target device from the list of connected devices.
+Clone the repository:
 
-### Install the app
-1. Navigate to the project folder in your terminal
-2. Connect your Phone to your Computer
-3. Run the app in release mode
-    ```
-    flutter run --release
-    ```
-    and select your phone as the target device from the list of connected devices.
+```bash
+git clone https://github.com/Egosis/OpenEarable2_0App.git
+cd OpenEarable2_0App/app-main/open_wearable
+flutter pub get
+```
 
+Run in debug mode:
+
+```bash
+flutter run
+```
+
+Run in release mode:
+
+```bash
+flutter run --release
+```
+
+## Helper Scripts
+
+From `app-main/open_wearable`:
+
+```bash
+./scripts/ios
+```
+
+Runs the app in release mode with `flutter run --release`.
+
+```bash
+./scripts/android
+```
+
+Builds a release APK and copies it to:
+
+```text
+~/Desktop/open_earable.apk
+```
+
+```bash
+./scripts/delete_unecessary
+```
+
+Removes generated/cache folders before committing or uploading to GitHub.
+
+## Notes
+
+Generated folders such as `build/`, `.dart_tool/`, `ios/Pods/`, Android Gradle caches, and release APK outputs should not be committed. They are ignored or can be removed with the cleanup script.
+
+## License
+
+See `app-main/LICENSE`.
