@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+cd "$PROJECT_DIR"
+
+echo "Generated/cache dosyalari siliniyor..."
+
+rm -rf -- \
+  .dart_tool \
+  build \
+  android/.gradle \
+  android/.kotlin \
+  ios/Pods \
+  ios/.symlinks \
+  ios/Flutter/ephemeral \
+  macos/Flutter/ephemeral \
+  linux/flutter/ephemeral \
+  windows/flutter/ephemeral \
+  release-apk
+
+find . -name .DS_Store -delete
+
+if [[ -d ios ]]; then
+  find ios -name "*.xcuserstate" -delete
+fi
+
+echo "Temizlik tamamlandi."

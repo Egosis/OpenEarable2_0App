@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+APK_SOURCE="$PROJECT_DIR/build/app/outputs/flutter-apk/app-release.apk"
+APK_TARGET="$HOME/Desktop/open_earable.apk"
+
+cd "$PROJECT_DIR"
+
+flutter pub get
+flutter build apk --release
+
+if [[ ! -f "$APK_SOURCE" ]]; then
+  echo "APK olusturuldu fakat beklenen dosya bulunamadi:"
+  echo "$APK_SOURCE"
+  exit 1
+fi
+
+cp "$APK_SOURCE" "$APK_TARGET"
+echo "APK hazir: $APK_TARGET"
