@@ -37,57 +37,115 @@ Makefile              Short development commands
 
 ## Getting Started
 
-Clone the repository:
+### 1. Download the Project
+
+Run this command in the folder where you want to keep the project:
 
 ```bash
 git clone https://github.com/Egosis/OpenEarable2_0App.git
+```
+
+### 2. Enter the Project Folder
+
+Run this after cloning:
+
+```bash
 cd OpenEarable2_0App
+```
+
+All commands below assume you are inside this folder.
+
+### 3. Install Flutter Dependencies
+
+Run this once after downloading the project:
+
+```bash
 flutter pub get
 ```
 
-Run in debug mode:
+### 4. Run the App in Debug Mode
+
+Use this during development:
 
 ```bash
 flutter run
 ```
 
-Run in release mode:
+### 5. Run the App in Release Mode
+
+Use this when you want to test the optimized app on a connected phone:
 
 ```bash
 flutter run --release
 ```
 
-## Short Commands
+## Common Commands
 
-From the repository root:
+Run these commands from the repository root folder: `OpenEarable2_0App`.
+
+### iOS Release Run
 
 ```bash
 make ios
 ```
 
-Runs the app in release mode with `flutter run --release`.
+This runs:
+
+```bash
+flutter run --release
+```
+
+### Android APK Build
 
 ```bash
 make android
 ```
 
-Builds a release APK and copies it to:
+This builds a release APK and copies it to your Desktop:
 
 ```text
 ~/Desktop/open_earable.apk
 ```
 
+### Clean Generated Files
+
 ```bash
 make clean
 ```
 
-Removes generated/cache folders before committing or uploading to GitHub.
+Run this before committing or uploading to GitHub. It removes generated/cache folders such as `build/`, `.dart_tool/`, `ios/Pods/`, Android Gradle caches, and local APK output folders.
 
-The underlying scripts are also available directly:
+### Show All Make Commands
+
+```bash
+make help
+```
+
+### Run Flutter Analyze
+
+```bash
+make analyze
+```
+
+## Direct Script Commands
+
+The `make` commands above call scripts inside the `scripts/` folder. You can also run the scripts directly if needed.
+
+Run iOS release:
 
 ```bash
 ./scripts/ios
+```
+
+Build Android APK:
+
+```bash
 ./scripts/android
+```
+
+Clean generated files:
+
+```bash
 ./scripts/delete_unecessary
 ```
 
