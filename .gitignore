@@ -1,0 +1,61 @@
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+.idea/
+*.iml
+
+# Optional VS Code local settings
+.vscode/
+
+# Logs
+*.log
+
+# Python helpers
+*.pyc
+__pycache__/
+
+# Dart / Flutter tool state
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub/
+.pub-cache/
+pubspec_overrides.yaml
+
+# Build outputs
+build/
+**/build/
+
+# Flutter generated (do not commit)
+**/ios/Flutter/.last_build_id
+**/GeneratedPluginRegistrant.swift
+**/generated_plugin_registrant.cc
+**/generated_plugin_registrant.h
+**/generated_plugins.cmake
+
+# Android local-only
+android/local.properties
+**/android/.gradle/
+android/app/debug/
+android/app/profile/
+android/app/release/
+
+# Xcode local-only
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.podspec
+ios/Flutter/ephemeral/
+ios/Runner.xcworkspace/xcuserdata/
+ios/Runner.xcodeproj/xcuserdata/
+
+# macOS Flutter ephemeral
+macos/Flutter/ephemeral/
+
+# Linux / Windows Flutter generated
+linux/flutter/ephemeral/
+windows/flutter/ephemeral/
+
+# Symbolication / obfuscation maps
+app.*.symbols
+app.*.map.json
